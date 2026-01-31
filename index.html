@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Code - Rainbow</title>
+<style>
+  * { margin: 0; padding: 0; }
+  body {
+    background: #111;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hello {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: 6vw;
+    font-weight: 900;
+    white-space: nowrap;
+    position: absolute;
+    animation: move 6s ease-in-out infinite alternate;
+    background: linear-gradient(
+      90deg,
+      #ff0000, #ff8800, #ffff00, #00cc00, #0088ff, #4400ff, #aa00ff, #ff0000
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+      move 6s ease-in-out infinite alternate,
+      rainbow 3s linear infinite;
+  }
+
+  @keyframes move {
+    0%   { transform: translate(-30vw, -20vh) rotate(-8deg) scale(0.8); }
+    25%  { transform: translate(20vw, 10vh) rotate(5deg) scale(1.1); }
+    50%  { transform: translate(-10vw, 15vh) rotate(-3deg) scale(1); }
+    75%  { transform: translate(25vw, -15vh) rotate(6deg) scale(1.2); }
+    100% { transform: translate(-15vw, 5vh) rotate(-5deg) scale(0.9); }
+  }
+
+  @keyframes rainbow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+</style>
+</head>
+<body>
+  <div class="hello">Hello Code</div>
+</body>
+</html>
